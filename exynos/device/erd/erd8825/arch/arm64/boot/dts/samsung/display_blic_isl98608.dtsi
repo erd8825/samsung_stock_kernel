@@ -1,0 +1,58 @@
+/*
+ * Samsung Exynos SoC series Panel driver
+ *
+ * Copyright (c) 2020 Samsung Electronics Co., Ltd
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+#include <dt-bindings/display/panel-display.h>
+/ {
+	fragment@panel_drv {
+		target-path = "/";
+		__overlay__ {
+			panel_blic: panel_blic {
+				isl98608 {
+					name = "isl98608";
+					i2c,reg = <0x29>;
+					i2c,match = <0x00 0x00 0x00>; /* addr mask val */
+
+					power_ctrl {
+						actions {
+/*
+							isl98608_gpio_vsp_on: isl98608_gpio_vsp_on {
+								type = <PCTRL_GPIO_ENABLE>;
+								gpio = <&gpio_vsp>;
+							};
+							isl98608_gpio_vsp_off: isl98608_gpio_vsp_off {
+								type = <PCTRL_GPIO_DISABLE>;
+								gpio = <&gpio_vsp>;
+							};
+							isl98608_gpio_vsn_on: isl98608_gpio_vsn_on {
+								type = <PCTRL_GPIO_ENABLE>;
+								gpio = <&gpio_vsn>;
+							};
+							isl98608_gpio_vsn_off: isl98608_gpio_vsn_off {
+								type = <PCTRL_GPIO_DISABLE>;
+								gpio = <&gpio_vsn>;
+							};
+							isl98608_delay_2ms: isl98608_delay_2ms {
+								type = <PCTRL_DELAY_MSLEEP>;
+								value = <2>;
+							};
+*/
+						};
+
+						sequences {
+//							panel_blic_post_on = <&isl98608_gpio_vsp_on &isl98608_delay_2ms &isl98608_gpio_vsn_on &isl98608_delay_2ms>;
+//							panel_blic_pre_off = <&isl98608_gpio_vsp_off &isl98608_delay_2ms &isl98608_gpio_vsn_off &isl98608_delay_2ms>;
+						};
+					};
+				};
+			};
+		};
+	};
+};
+
