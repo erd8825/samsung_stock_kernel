@@ -1,0 +1,35 @@
+&contexthub_0 {
+	multi-os = "disabled";
+};
+
+/ {
+	fragment@model {
+		target-path = "/";
+		__overlay__ {
+			shub {
+				compatible = "shub";
+			};
+		};
+	};
+};
+
+/* /home/dpi/qb5_8814/workspace/P4_1716/kernel/kmodule/sensorhub/lsi/s5e8825/dts/sensorhub_s5e8825.m34x.dtsi */
+/ {
+	fragment@model {
+		target-path = "/";
+		__overlay__ {
+			shub {
+				acc-motor-coef = <5>;
+				acc-icm42632m-position = <0>;
+
+				mag-mmc5633-position = <4>;
+				mag-mmc5633-array = /bits/ 8 <38 76 254 36 1 174 255 93 38
+									68 255 155 254 167 255 227 40 133
+									0 0 0 0 0 0 0 0 0>;
+				brightness-array-len = <11>;
+				brightness-array = /bits/ 32 <19 48 54 58 63 67 70 73 75 77 100>;
+				light-position = /bits/ 32 <42 68 7 83 2 4>;
+			};
+		};
+	};
+};
